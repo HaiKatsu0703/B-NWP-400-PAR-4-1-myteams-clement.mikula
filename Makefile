@@ -1,0 +1,28 @@
+SRC_CLIENT	=	client.c  \
+
+SRC_SERVER	=	server.c \
+
+OBJ_CLIENT	=	$(SRC_CLIENT:.c=.o)
+
+OBJ_SERVER	=	$(SRC_SERVER:.c=.o)
+
+NAME_SERVER	=	server
+
+NAME_CLIENT	=	client
+
+all:	compile
+
+compile: $(OBJ_CLIENT) $(OBJ_SERVER)
+		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) 
+		gcc -o $(NAME_SERVER) $(OBJ_SERVER)
+
+clean:
+		rm -f $(OBJ_SERVER)
+		rm -f $(OBJ_CLIENT)
+		
+
+fclean: clean
+		rm -f $(NAME_SERVER)
+		rm -f $(NAME_CLIENT)
+
+re:	fclean all
