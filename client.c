@@ -18,7 +18,6 @@ int my_select(int sockfd, struct sockaddr_in addr)
 {
     ssize_t line_size;
     ssize_t len_size;
-    val_t val;
     fd_set read_fd;
     char *text;
     int retval = 0;
@@ -52,6 +51,7 @@ int main(int argc, char ** argv)
     int valread = 0;
     char buffer[1024];
     struct sockaddr_in addr;
+
     if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         printf("Socket creation error \n");
         return -1;
