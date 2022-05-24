@@ -16,66 +16,104 @@
 #include <sys/types.h>
 #include "server.h"
 
-// int handle_client(int clifd)
-// {
-//     char buff[256];
-//     int len;
-
-//     while ((len = read(clifd, buff, sizeof(buff))) > 0) {
-//         write(1, buff, len);
-//     }
-//     if(len == -1) {
-//         perror("read");
-//         return EXIT_FAILURE;
-//     }
-//     return EXIT_SUCCESS;
-// }
-
-int my_read(serv_select_t fonc, var_select_t var){
-    var.text = malloc(sizeof(char) * 100);
-    var.nb_char_read = read(fonc.retaccept, var.text, 1024);
-    printf("%s\n", var.text);
-    if ((var.nb_char_read) <= 0) {
+int my_read(serv_select_t *fonc, var_select_t *var, int pos){
+    var->text = malloc(sizeof(char) * 100);
+    var->nb_char_read = read(fonc->tab_sock[pos], var->text, 1024);
+    if ((var->nb_char_read) <= 0) {
         printf("exit\n");
-        FD_CLR(fonc.retaccept, &fonc.read_fd);
-        free(var.text);
+        FD_CLR(fonc->tab_sock[pos], &fonc->read_fd);
+        free(var->text);
         return 0;
     } else {
-        var.text[var.nb_char_read] = '\0';
-        printf(var.text);
+        var->text[var->nb_char_read] = '\0';
+        printf("%s\n",var->text);
     }
 }
 
 serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd, var_select_t var) {
-    printf("Des données sont disponibles maintenant\n");
-    fonc.retaccept = accept(sockfd, (struct sockaddr *) &addr, &var.len_sock);
-    if (fonc.retaccept == -1)
-        perror("accept");
-    FD_SET(fonc.retaccept, &fonc.read_fd);
+    
+    int ret_accept = 0;
+
+    if (FD_ISSET(sockfd, &fonc.read_fd))
+        ret_accept = accept(sockfd, (struct sockaddr *) &addr, &var.len_sock);
+
+    if (ret_accept < 0)
+        exit(84);
+    
+    if (ret_accept > 0)
+        for (int i = 0; i != 10; i++)
+            if (fonc.tab_sock[i] == 0) {
+                fonc.tab_sock[i] = ret_accept;
+                break;
+            }
     return fonc;
+}
+
+//void add_client(serv_select_t *fonc, int ret_accept)
+//{
+//    if (ret_accept > 0)
+//        for (int i = 0; i != 10; i++)
+//            if (fonc->tab_sock[i] == 0) {
+//                fonc->tab_sock[i] = ret_accept;
+//                break;
+//            }
+//}
+
+void set_client(serv_select_t *fonc, var_select_t *var)
+{
+    int curr_client = 0;
+
+    for (int i = 0; i != 10; i++) {
+        curr_client = fonc->tab_sock[i];
+
+        if (curr_client > 0)
+            FD_SET(curr_client, &fonc->read_fd);
+        
+        if (curr_client > var->hight_sock)
+            var->hight_sock = curr_client;
+    }
+}
+
+void read_client(serv_select_t *fonc, var_select_t *var)
+{
+    int curr_client = 0;
+
+    for (int i = 0; i != 10; i++) {
+        curr_client = fonc->tab_sock[i];
+        if (FD_ISSET(curr_client, &fonc->read_fd))
+            my_read(fonc, var, i);
+    }
 }
 
 int my_select(int sockfd, struct sockaddr_in addr) {
     serv_select_t fonc;
     var_select_t var;
+    fonc.tab_sock = malloc(sizeof(int) * 10);
+    fonc.sock_pos = 0;
+    fonc.nb_sock = 1;
     var.hight_sock = sockfd;
     var.len_sock = sizeof(addr);
 
-    FD_ZERO(&fonc.read_fd);
-    FD_SET(var.hight_sock, &fonc.read_fd);
+    for (int i = 0; i != 10; i++)
+        fonc.tab_sock[i] = 0;
+
     while(1) {
+        FD_ZERO(&fonc.read_fd);
+        FD_SET(sockfd, &fonc.read_fd);
+        var.hight_sock = sockfd;
+
+        set_client(&fonc, &var);
+
         fonc.retval = select(var.hight_sock + 1, &fonc.read_fd, NULL, NULL, NULL);
+
         if (fonc.retval == -1) {
-            perror("select()");
+            //perror("select()");
             return EXIT_FAILURE;
-        } else if (FD_ISSET(sockfd, &fonc.read_fd)) {
-            fonc = my_accept(addr, fonc, sockfd, var);
-            if (fonc.retaccept > var.hight_sock)
-                var.hight_sock = fonc.retaccept;
-        } else if (FD_ISSET(fonc.retaccept, &fonc.read_fd)) {
-            if (my_read(fonc, var) == 0)
-                return 0;
         }
+
+        my_accept(addr, fonc, sockfd, var);
+
+        read_client(&fonc, &var);
     }
 }
 

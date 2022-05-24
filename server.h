@@ -11,9 +11,13 @@
 #pragma once
 
 typedef struct serv_select_s{
+    fd_set master_fd;
     fd_set read_fd;
     int retval;
     int retaccept;
+    int nb_sock;
+    int *tab_sock;
+    int sock_pos;
 } serv_select_t;
 
 typedef struct var_select_s{
@@ -22,7 +26,3 @@ typedef struct var_select_s{
     int nb_char_read;
     socklen_t len_sock;
 } var_select_t;
-
-typedef struct val_s {
-    char buffer[1024];
-} val_t;
