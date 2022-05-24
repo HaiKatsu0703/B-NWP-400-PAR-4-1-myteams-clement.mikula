@@ -11,6 +11,7 @@
 #pragma once
 
 typedef struct serv_select_s{
+    fd_set master_fd;
     fd_set read_fd;
     int retval;
     int retaccept;
