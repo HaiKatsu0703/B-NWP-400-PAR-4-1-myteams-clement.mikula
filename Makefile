@@ -1,6 +1,7 @@
 SRC_CLIENT	=	client.c  \
 
 SRC_SERVER	=	server.c \
+				# command_server.c
 
 OBJ_CLIENT	=	$(SRC_CLIENT:.c=.o)
 

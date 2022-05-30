@@ -27,6 +27,8 @@ int my_read(serv_select_t *fonc, var_select_t *var, int pos){
     } else {
         var->text[var->nb_char_read] = '\0';
         printf("%s\n",var->text);
+        // if (command(var) == -1)
+        //     return -1;
     }
 }
 
@@ -36,10 +38,8 @@ serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd,
 
     if (FD_ISSET(sockfd, &fonc.read_fd))
         ret_accept = accept(sockfd, (struct sockaddr *) &addr, &var.len_sock);
-
     if (ret_accept < 0)
         exit(84);
-    
     if (ret_accept > 0)
         for (int i = 0; i != 10; i++)
             if (fonc.tab_sock[i] == 0) {
@@ -65,10 +65,8 @@ void set_client(serv_select_t *fonc, var_select_t *var)
 
     for (int i = 0; i != 10; i++) {
         curr_client = fonc->tab_sock[i];
-
         if (curr_client > 0)
             FD_SET(curr_client, &fonc->read_fd);
-        
         if (curr_client > var->hight_sock)
             var->hight_sock = curr_client;
     }
@@ -96,23 +94,16 @@ int my_select(int sockfd, struct sockaddr_in addr) {
 
     for (int i = 0; i != 10; i++)
         fonc.tab_sock[i] = 0;
-
     while(1) {
         FD_ZERO(&fonc.read_fd);
         FD_SET(sockfd, &fonc.read_fd);
         var.hight_sock = sockfd;
-
         set_client(&fonc, &var);
-
         fonc.retval = select(var.hight_sock + 1, &fonc.read_fd, NULL, NULL, NULL);
-
         if (fonc.retval == -1) {
-            //perror("select()");
             return EXIT_FAILURE;
         }
-
         my_accept(addr, fonc, sockfd, var);
-
         read_client(&fonc, &var);
     }
 }
@@ -126,12 +117,10 @@ int my_listen(int sockfd, char **argv)
 
     if (bind(sockfd, (struct sockaddr *)&addr, sizeof(addr)) == -1) 
     {
-        perror("bind");
         return EXIT_FAILURE;
     }
     if (listen(sockfd, SOMAXCONN) == -1) 
     {
-        perror("listen");
         return EXIT_FAILURE;
     }
     my_select(sockfd, addr);
@@ -143,7 +132,6 @@ int main(int argc, char **argv)
 
     sockfd = socket(AF_INET, SOCK_STREAM, 0);
     if (sockfd == -1) {
-        perror("socket");
         return EXIT_FAILURE;
     }
     my_listen(sockfd, argv);

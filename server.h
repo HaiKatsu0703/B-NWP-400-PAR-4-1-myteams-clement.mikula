@@ -7,8 +7,26 @@
 
 #include <sys/select.h>
 #include <sys/socket.h>
+#include <stddef.h>
 
 #pragma once
+
+// enum command {
+//     help,
+//     login,
+//     users,
+//     logout,
+//     user,
+//     send,
+//     messages,
+//     subscribe,
+//     subscribed,
+//     unsubscribe,
+//     use,
+//     create,
+//     list,
+//     info
+// };
 
 typedef struct serv_select_s{
     fd_set master_fd;
@@ -26,3 +44,9 @@ typedef struct var_select_s{
     int nb_char_read;
     socklen_t len_sock;
 } var_select_t;
+
+void test();
+int command(var_select_t *var);
+// static const char *list_command[1] = {"HELP\0", NULL};
+
+// static int (*function[1]) (char *) = {help};
