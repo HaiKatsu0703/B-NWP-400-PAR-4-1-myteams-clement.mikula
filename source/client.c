@@ -12,7 +12,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include "server.h"
+#include "../include/server.h"
 
 int my_select(int sockfd, struct sockaddr_in addr)
 {
