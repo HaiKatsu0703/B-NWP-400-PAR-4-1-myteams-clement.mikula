@@ -14,7 +14,7 @@
 #include <netinet/in.h>
 #include <netinet/ip.h>
 #include <sys/types.h>
-#include "server.h"
+#include "../include/server.h"
 
 int my_read(serv_select_t *fonc, var_select_t *var, int pos){
     var->text = malloc(sizeof(char) * 100);

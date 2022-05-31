@@ -1,8 +1,8 @@
-SRC_CLIENT	=	client.c  \
+SRC_CLIENT	=	source/client.c  \
 
-SRC_SERVER	=	server.c \
-				command_server.c	\
-				command_list.c	\
+SRC_SERVER	=	source/server.c \
+				source/command_server.c	\
+				source/command_list.c	\
 
 OBJ_CLIENT	=	$(SRC_CLIENT:.c=.o)
 
@@ -15,8 +15,8 @@ NAME_CLIENT	=	client
 all:	compile
 
 compile: $(OBJ_CLIENT) $(OBJ_SERVER)
-		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) 
-		gcc -o $(NAME_SERVER) $(OBJ_SERVER)
+		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) -Wall -Wextra
+		gcc -o $(NAME_SERVER) $(OBJ_SERVER) -Wall -Wextra
 
 clean:
 		rm -f $(OBJ_SERVER)
