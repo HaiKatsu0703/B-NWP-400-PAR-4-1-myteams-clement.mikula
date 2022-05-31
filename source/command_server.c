@@ -6,7 +6,7 @@
 */
 
 #include <stdio.h>
-#include "server.h"
+#include "../include/server.h"
 
 int command(var_select_t *var) {
     int (*function[14])(char *) = {help, login, users, logout, user, sendd, 

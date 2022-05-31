@@ -15,8 +15,8 @@ NAME_CLIENT	=	client
 all:	compile
 
 compile: $(OBJ_CLIENT) $(OBJ_SERVER)
-		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) 
-		gcc -o $(NAME_SERVER) $(OBJ_SERVER)
+		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) -Wall -Wextra
+		gcc -o $(NAME_SERVER) $(OBJ_SERVER) -Wall -Wextra
 
 clean:
 		rm -f $(OBJ_SERVER)
