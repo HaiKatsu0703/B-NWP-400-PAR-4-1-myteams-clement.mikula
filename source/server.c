@@ -20,9 +20,10 @@ int my_read(serv_select_t *fonc, var_select_t *var, int pos){
     var->text = malloc(sizeof(char) * 100);
     var->nb_char_read = read(fonc->tab_sock[pos], var->text, 1024);
     if ((var->nb_char_read) <= 0) {
-        printf("exit\n");
+        printf("Client %d exit\n", pos);
         FD_CLR(fonc->tab_sock[pos], &fonc->read_fd);
         free(var->text);
+        fonc->tab_sock[pos] = 0;
         return 0;
     } else {
         var->text[var->nb_char_read] = '\0';
