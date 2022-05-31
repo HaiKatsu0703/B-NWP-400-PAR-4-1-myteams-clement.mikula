@@ -17,9 +17,9 @@
 int my_select(int sockfd, struct sockaddr_in addr)
 {
     ssize_t line_size;
-    ssize_t len_size;
+    ssize_t len_size = 100;
     fd_set read_fd;
-    char *text;
+    char *text = NULL;
     int retval = 0;
     int hight_sock = sockfd;
     int nb_char_read;
@@ -31,7 +31,7 @@ int my_select(int sockfd, struct sockaddr_in addr)
         nb_char_read = strlen(text);
         text[nb_char_read - 1] = '\0';
         // printf("[%s]\n", text);
-        send(sockfd, text, strlen(text), 0);  
+        send(sockfd, text, strlen(text), 0);
         // retval = select(sockfd + 1, &read_fd, NULL, NULL, NULL);
         // printf("b\n");
         // if (retval == -1) {
