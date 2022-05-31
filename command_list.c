@@ -7,72 +7,72 @@
 
 #include <stdio.h>
 
-int help(char *x) 
+int help() 
 {
     printf("command help\n");
 }
 
-int login(char *x) 
+int login() 
 {
     printf("command login\n");
 }
 
-int users(char *x) 
+int users() 
 {
     printf("command users\n");
 }
 
-int logout(char *x) 
+int logout() 
 {
     printf("command logout\n");
 }
 
-int user(char *x) 
+int user() 
 {
     printf("command user\n");
 }
 
-int sendd(char *x) 
+int sendd() 
 {
     printf("command send\n");
 }
 
-int message(char *x) 
+int message() 
 {
     printf("command message\n");
 }
 
-int subscribe(char *x) 
+int subscribe() 
 {
     printf("command subscribe\n");
 }
 
-int subscribed(char *x) 
+int subscribed() 
 {
     printf("command subscribed\n");
 }
 
-int unsubscribe(char *x) 
+int unsubscribe() 
 {
     printf("command unsubscribe\n");
 }
 
-int use(char *x) 
+int use() 
 {
     printf("command use\n");
 }
 
-int create(char *x) 
+int create() 
 {
     printf("command create\n");
 }
 
-int list(char *x) 
+int list() 
 {
     printf("command list\n");
 }
 
-int info(char *x) 
+int info() 
 {
     printf("command info\n");
 }

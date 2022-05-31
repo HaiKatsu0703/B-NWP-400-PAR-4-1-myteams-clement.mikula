@@ -48,20 +48,20 @@ typedef struct var_select_s{
 
 int command(var_select_t *var);
 
-int help(char *x);
-int login(char *x);
-int users(char *x);
-int logout(char *x);
-int user(char *x);
-int sendd(char *x);
-int message(char *x);
-int subscribe(char *x);
-int subscribed(char *x);
-int unsubscribe(char *x);
-int use(char *x);
-int create(char *x);
-int list(char *x);
-int info(char *x);
+int help();
+int login();
+int users();
+int logout();
+int user();
+int sendd();
+int message();
+int subscribe();
+int subscribed();
+int unsubscribe();
+int use();
+int create();
+int list();
+int info();
 
 static const char *list_command[14] = {"/help", "/login", "/users",
                     "/logout", "/user", "/send", "/message"
