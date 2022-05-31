@@ -26,9 +26,9 @@ int my_read(serv_select_t *fonc, var_select_t *var, int pos){
         return 0;
     } else {
         var->text[var->nb_char_read] = '\0';
-        printf("%s\n",var->text);
-        // if (command(var) == -1)
-        //     return -1;
+        // printf("%s\n",var->text);
+        if (command(var) == -1)
+            return -1;
     }
 }
 

@@ -8,6 +8,7 @@
 #include <sys/select.h>
 #include <sys/socket.h>
 #include <stddef.h>
+#include <string.h>
 
 #pragma once
 
@@ -45,8 +46,26 @@ typedef struct var_select_s{
     socklen_t len_sock;
 } var_select_t;
 
-void test();
 int command(var_select_t *var);
-// static const char *list_command[1] = {"HELP\0", NULL};
 
-// static int (*function[1]) (char *) = {help};
+int help(char *x);
+int login(char *x);
+int users(char *x);
+int logout(char *x);
+int user(char *x);
+int sendd(char *x);
+int message(char *x);
+int subscribe(char *x);
+int subscribed(char *x);
+int unsubscribe(char *x);
+int use(char *x);
+int create(char *x);
+int list(char *x);
+int info(char *x);
+
+static const char *list_command[14] = {"/help", "/login", "/users",
+                    "/logout", "/user", "/send", "/message"
+                    ,"/subscribe", "/subscribed", "/unsubscribe",
+                     "/use", "/create", "/list", NULL};
+
+//int (*function[1])(char *) = {help};
