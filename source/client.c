@@ -24,25 +24,18 @@ int my_select(int sockfd, struct sockaddr_in addr)
     int hight_sock = sockfd;
     int nb_char_read;
 
-    // FD_ZERO(&read_fd);
-    // FD_SET(hight_sock, &read_fd);
     while (1) {
         line_size = getline(&text, &len_size, stdin);
         nb_char_read = strlen(text);
         text[nb_char_read - 1] = '\0';
-        // printf("[%s]\n", text);
         send(sockfd, text, strlen(text), 0);
-        // retval = select(sockfd + 1, &read_fd, NULL, NULL, NULL);
-        // printf("b\n");
-        // if (retval == -1) {
-        //     perror("select()");
-        //     return EXIT_FAILURE;
-        // }
-        // } else if (FD_ISSET(sockfd, &read_fd)) {
-
-            // send(sockfd, val,sizeof(val_t));
-        // }
     }
+}
+
+int error_handle_client(int argc, char **argv)
+{
+    if (argc != 3)
+        return -1;
 }
 
 int main(int argc, char ** argv)
@@ -52,6 +45,8 @@ int main(int argc, char ** argv)
     char buffer[1024];
     struct sockaddr_in addr;
 
+    if (error_handle_client(argc, argv) == -1)
+        return 84;
     if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         printf("Socket creation error \n");
         return -1;

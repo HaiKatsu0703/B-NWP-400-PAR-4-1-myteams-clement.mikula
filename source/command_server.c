@@ -9,7 +9,7 @@
 #include "../include/server.h"
 
 int command(var_select_t *var) {
-    int (*function[14])(void) = {help, login, users, logout, user, sendd, 
+    int (*function[14])(void) = {help, login, users, logout, user, sendd,
                                 message, subscribe, subscribed, unsubscribe,
                                 use, create, list, info};
 

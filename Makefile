@@ -3,6 +3,7 @@ SRC_CLIENT	=	source/client.c  \
 SRC_SERVER	=	source/server.c \
 				source/command_server.c	\
 				source/command_list.c	\
+				source/server_connection.c	\
 
 OBJ_CLIENT	=	$(SRC_CLIENT:.c=.o)
 
@@ -21,7 +22,7 @@ compile: $(OBJ_CLIENT) $(OBJ_SERVER)
 clean:
 		rm -f $(OBJ_SERVER)
 		rm -f $(OBJ_CLIENT)
-		
+
 
 fclean: clean
 		rm -f $(NAME_SERVER)
