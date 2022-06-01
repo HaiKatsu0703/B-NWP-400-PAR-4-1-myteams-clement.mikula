@@ -8,9 +8,9 @@ OBJ_CLIENT	=	$(SRC_CLIENT:.c=.o)
 
 OBJ_SERVER	=	$(SRC_SERVER:.c=.o)
 
-NAME_SERVER	=	server
+NAME_SERVER	=	myteams_server
 
-NAME_CLIENT	=	client
+NAME_CLIENT	=	myteams_cli
 
 all:	compile
 
