@@ -32,6 +32,12 @@ int my_select(int sockfd, struct sockaddr_in addr)
     }
 }
 
+int error_handle_client(int argc, char **argv)
+{
+    if (argc != 3)
+        return -1;
+}
+
 int main(int argc, char ** argv)
 {
     int sockfd = 0;
@@ -39,6 +45,8 @@ int main(int argc, char ** argv)
     char buffer[1024];
     struct sockaddr_in addr;
 
+    if (error_handle_client(argc, argv) == -1)
+        return 84;
     if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         printf("Socket creation error \n");
         return -1;

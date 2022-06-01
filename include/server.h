@@ -7,7 +7,7 @@
 
 #include <sys/select.h>
 #include <sys/socket.h>
-// #include "test.c"
+#include <netinet/in.h>
 #include <stddef.h>
 #include <string.h>
 
@@ -31,6 +31,7 @@ typedef struct var_select_s{
 } var_select_t;
 
 int command(var_select_t *var);
+int my_select(int sockfd, struct sockaddr_in addr);
 
 int help();
 int login();

@@ -9,14 +9,15 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
-#include <sys/select.h>
-#include <sys/socket.h>
 #include <netinet/in.h>
 #include <netinet/ip.h>
+#include <sys/select.h>
+#include <sys/socket.h>
 #include <sys/types.h>
 #include "../include/server.h"
 
-int my_read(serv_select_t *fonc, var_select_t *var, int pos){
+int my_read(serv_select_t *fonc, var_select_t *var, int pos)
+{
     var->text = malloc(sizeof(char) * 100);
     var->nb_char_read = read(fonc->tab_sock[pos], var->text, 1024);
     if ((var->nb_char_read) <= 0) {
@@ -32,8 +33,8 @@ int my_read(serv_select_t *fonc, var_select_t *var, int pos){
     }
 }
 
-serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd, var_select_t var) {
-
+serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd, var_select_t var)
+{
     int ret_accept = 0;
 
     if (FD_ISSET(sockfd, &fonc.read_fd))
@@ -73,7 +74,8 @@ void read_client(serv_select_t *fonc, var_select_t *var)
     }
 }
 
-int my_select(int sockfd, struct sockaddr_in addr) {
+int my_select(int sockfd, struct sockaddr_in addr)
+{
     serv_select_t fonc;
     var_select_t var;
     fonc.tab_sock = malloc(sizeof(int) * 10);
@@ -90,39 +92,9 @@ int my_select(int sockfd, struct sockaddr_in addr) {
         var.hight_sock = sockfd;
         set_client(&fonc, &var);
         fonc.retval = select(var.hight_sock + 1, &fonc.read_fd, NULL, NULL, NULL);
-        if (fonc.retval == -1) {
+        if (fonc.retval == -1)
             return EXIT_FAILURE;
-        }
         my_accept(addr, fonc, sockfd, var);
         read_client(&fonc, &var);
     }
-}
-
-int my_listen(int sockfd, char **argv)
-{
-    struct sockaddr_in addr;
-    addr.sin_family = AF_INET;
-    addr.sin_port = htons(atoi(argv[1]));
-    addr.sin_addr.s_addr = INADDR_ANY;
-
-    if (bind(sockfd, (struct sockaddr *)&addr, sizeof(addr)) == -1)
-    {
-        return EXIT_FAILURE;
-    }
-    if (listen(sockfd, SOMAXCONN) == -1)
-    {
-        return EXIT_FAILURE;
-    }
-    my_select(sockfd, addr);
-}
-
-int main(int argc, char **argv)
-{
-    int sockfd;
-
-    sockfd = socket(AF_INET, SOCK_STREAM, 0);
-    if (sockfd == -1) {
-        return EXIT_FAILURE;
-    }
-    my_listen(sockfd, argv);
 }
