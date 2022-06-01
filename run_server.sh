@@ -1,0 +1,1 @@
+export LD_LIBRARY_PATH="$PWD/libs/myteams/" && make && ./myteams_server $1
