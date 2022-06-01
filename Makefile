@@ -21,7 +21,7 @@ compile: $(OBJ_CLIENT) $(OBJ_SERVER)
 clean:
 		rm -f $(OBJ_SERVER)
 		rm -f $(OBJ_CLIENT)
-		
+
 
 fclean: clean
 		rm -f $(NAME_SERVER)

@@ -27,14 +27,13 @@ int my_read(serv_select_t *fonc, var_select_t *var, int pos){
         return 0;
     } else {
         var->text[var->nb_char_read] = '\0';
-        // printf("%s\n",var->text);
         if (command(var) == -1)
             return -1;
     }
 }
 
 serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd, var_select_t var) {
-    
+
     int ret_accept = 0;
 
     if (FD_ISSET(sockfd, &fonc.read_fd))
@@ -49,16 +48,6 @@ serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd,
             }
     return fonc;
 }
-
-//void add_client(serv_select_t *fonc, int ret_accept)
-//{
-//    if (ret_accept > 0)
-//        for (int i = 0; i != 10; i++)
-//            if (fonc->tab_sock[i] == 0) {
-//                fonc->tab_sock[i] = ret_accept;
-//                break;
-//            }
-//}
 
 void set_client(serv_select_t *fonc, var_select_t *var)
 {
@@ -95,7 +84,7 @@ int my_select(int sockfd, struct sockaddr_in addr) {
 
     for (int i = 0; i != 10; i++)
         fonc.tab_sock[i] = 0;
-    while(1) {
+    while (1) {
         FD_ZERO(&fonc.read_fd);
         FD_SET(sockfd, &fonc.read_fd);
         var.hight_sock = sockfd;
@@ -116,18 +105,18 @@ int my_listen(int sockfd, char **argv)
     addr.sin_port = htons(atoi(argv[1]));
     addr.sin_addr.s_addr = INADDR_ANY;
 
-    if (bind(sockfd, (struct sockaddr *)&addr, sizeof(addr)) == -1) 
+    if (bind(sockfd, (struct sockaddr *)&addr, sizeof(addr)) == -1)
     {
         return EXIT_FAILURE;
     }
-    if (listen(sockfd, SOMAXCONN) == -1) 
+    if (listen(sockfd, SOMAXCONN) == -1)
     {
         return EXIT_FAILURE;
     }
     my_select(sockfd, addr);
 }
 
-int main(int argc, char **argv) 
+int main(int argc, char **argv)
 {
     int sockfd;
 

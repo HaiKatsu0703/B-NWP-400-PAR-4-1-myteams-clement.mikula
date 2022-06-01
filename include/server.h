@@ -13,23 +13,6 @@
 
 #pragma once
 
-// enum command {
-//     help,
-//     login,
-//     users,
-//     logout,
-//     user,
-//     send,
-//     messages,
-//     subscribe,
-//     subscribed,
-//     unsubscribe,
-//     use,
-//     create,
-//     list,
-//     info
-// };
-
 typedef struct serv_select_s{
     fd_set master_fd;
     fd_set read_fd;
@@ -65,8 +48,6 @@ int list();
 int info();
 
 static const char *list_command[14] = {"/help", "/login", "/users",
-                    "/logout", "/user", "/send", "/message"
-                    ,"/subscribe", "/subscribed", "/unsubscribe",
-                     "/use", "/create", "/list", NULL};
-
-//int (*function[1])(char *) = {help};
+                    "/logout", "/user", "/send", "/message",
+                    "/subscribe", "/subscribed", "/unsubscribe",
+                    "/use", "/create", "/list", NULL};

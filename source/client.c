@@ -24,24 +24,11 @@ int my_select(int sockfd, struct sockaddr_in addr)
     int hight_sock = sockfd;
     int nb_char_read;
 
-    // FD_ZERO(&read_fd);
-    // FD_SET(hight_sock, &read_fd);
     while (1) {
         line_size = getline(&text, &len_size, stdin);
         nb_char_read = strlen(text);
         text[nb_char_read - 1] = '\0';
-        // printf("[%s]\n", text);
         send(sockfd, text, strlen(text), 0);
-        // retval = select(sockfd + 1, &read_fd, NULL, NULL, NULL);
-        // printf("b\n");
-        // if (retval == -1) {
-        //     perror("select()");
-        //     return EXIT_FAILURE;
-        // }
-        // } else if (FD_ISSET(sockfd, &read_fd)) {
-
-            // send(sockfd, val,sizeof(val_t));
-        // }
     }
 }
 

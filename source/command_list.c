@@ -1,4 +1,4 @@
- /*
+/*
 ** EPITECH PROJECT, 2022
 ** B-NWP-400-PAR-4-1-myteams-clement.mikula
 ** File description:
@@ -7,72 +7,72 @@
 
 #include <stdio.h>
 
-int help() 
+int help(void)
 {
     printf("command help\n");
 }
 
-int login() 
+int login(void)
 {
     printf("command login\n");
 }
 
-int users() 
+int users(void)
 {
     printf("command users\n");
 }
 
-int logout() 
+int logout(void)
 {
     printf("command logout\n");
 }
 
-int user() 
+int user(void)
 {
     printf("command user\n");
 }
 
-int sendd() 
+int sendd(void)
 {
     printf("command send\n");
 }
 
-int message() 
+int message(void)
 {
     printf("command message\n");
 }
 
-int subscribe() 
+int subscribe(void)
 {
     printf("command subscribe\n");
 }
 
-int subscribed() 
+int subscribed(void)
 {
     printf("command subscribed\n");
 }
 
-int unsubscribe() 
+int unsubscribe(void)
 {
     printf("command unsubscribe\n");
 }
 
-int use() 
+int use(void)
 {
     printf("command use\n");
 }
 
-int create() 
+int create(void)
 {
     printf("command create\n");
 }
 
-int list() 
+int list(void)
 {
     printf("command list\n");
 }
 
-int info() 
+int info(void)
 {
     printf("command info\n");
 }
