@@ -14,6 +14,17 @@
 #include <stdlib.h>
 #include "../include/server.h"
 
+void write_serveur(int sockfd)
+{
+    char buff[1024];
+
+    read(sockfd, &buff, 100);
+    dprintf(1, buff, 100);
+    //if () != 0)
+    //    return;
+    //else
+}
+
 int my_select(int sockfd, struct sockaddr_in addr)
 {
     ssize_t line_size;
@@ -23,9 +34,12 @@ int my_select(int sockfd, struct sockaddr_in addr)
     int retval = 0;
     int hight_sock = sockfd;
     int nb_char_read;
+    char buff[1024];
+
 
     while (1) {
-        line_size = getline(&text, &len_size, stdin);
+        write_serveur(sockfd);
+        getline(&text, &len_size, stdin);
         nb_char_read = strlen(text);
         text[nb_char_read - 1] = '\0';
         send(sockfd, text, strlen(text), 0);
@@ -38,6 +52,8 @@ int main(int argc, char ** argv)
     int valread = 0;
     char buffer[1024];
     struct sockaddr_in addr;
+    int count = 0;
+
 
     if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         printf("Socket creation error \n");
