@@ -1,4 +1,4 @@
-/*
+ /*
 ** EPITECH PROJECT, 2022
 ** B-NWP-400-PAR-4-1-myteams-clement.mikula
 ** File description:
