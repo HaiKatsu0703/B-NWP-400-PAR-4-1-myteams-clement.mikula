@@ -54,7 +54,7 @@ int login();
 int users();
 int logout();
 int user();
-int sendd();
+int sendd(); //because send() already exist in the standard LIBC ;
 int message();
 int subscribe();
 int subscribed();

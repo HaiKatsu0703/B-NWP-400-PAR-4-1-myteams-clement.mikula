@@ -32,7 +32,7 @@ int user()
     printf("command user\n");
 }
 
-int sendd() 
+int sendd() //because send() already exist in the standard LIBC 
 {
     printf("command send\n");
 }
