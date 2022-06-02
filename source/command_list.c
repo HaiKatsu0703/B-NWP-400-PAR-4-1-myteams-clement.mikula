@@ -6,73 +6,77 @@
 */
 
 #include <stdio.h>
+#include "../include/server.h"
 
-int help(void)
+int help(serv_select_t *fonc)
 {
     printf("command help\n");
 }
 
-int login(void)
+int login(serv_select_t *fonc)
 {
+    char *msg = "Logged in\n";
+
     printf("command login\n");
+    dprintf(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
 }
 
-int users(void)
+int users(serv_select_t *fonc)
 {
     printf("command users\n");
 }
 
-int logout(void)
+int logout(serv_select_t *fonc)
 {
     printf("command logout\n");
 }
 
-int user(void)
+int user(serv_select_t *fonc)
 {
     printf("command user\n");
 }
 
-int sendd(void) //because send() already exist in the standard LIBC
+int sendd(serv_select_t *fonc) //because send() already exist in the standard LIBC
 {
     printf("command send\n");
 }
 
-int message(void)
+int message(serv_select_t *fonc)
 {
     printf("command message\n");
 }
 
-int subscribe(void)
+int subscribe(serv_select_t *fonc)
 {
     printf("command subscribe\n");
 }
 
-int subscribed(void)
+int subscribed(serv_select_t *fonc)
 {
     printf("command subscribed\n");
 }
 
-int unsubscribe(void)
+int unsubscribe(serv_select_t *fonc)
 {
     printf("command unsubscribe\n");
 }
 
-int use(void)
+int use(serv_select_t *fonc)
 {
     printf("command use\n");
 }
 
-int create(void)
+int create(serv_select_t *fonc)
 {
     printf("command create\n");
 }
 
-int list(void)
+int list(serv_select_t *fonc)
 {
     printf("command list\n");
 }
 
-int info(void)
+int info(serv_select_t *fonc)
 {
     printf("command info\n");
 }
