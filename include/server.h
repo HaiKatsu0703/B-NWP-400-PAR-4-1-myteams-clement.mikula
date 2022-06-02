@@ -33,6 +33,7 @@ typedef struct var_select_s{
 } var_select_t;
 
 int command(var_select_t *var, serv_select_t *fonc);
+int my_select(int sockfd, struct sockaddr_in addr);
 
 int help(serv_select_t *fonc);
 int login(serv_select_t *fonc);

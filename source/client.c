@@ -14,42 +14,61 @@
 #include <stdlib.h>
 #include "../include/server.h"
 
-void write_serveur(int sockfd)
+void receive_message_from_server(int sockfd)
 {
     char buff[1024];
 
     read(sockfd, &buff, 100);
     dprintf(1, buff, 100);
-    //if () != 0)
-    //    return;
-    //else
+}
+
+void send_message_to_server(int sockfd)
+{
+    char *text = NULL;
+    ssize_t len_size = 20;
+    int nb_char_read;
+
+    getline(&text, &len_size, stdin);
+    nb_char_read = strlen(text);
+    text[nb_char_read - 1] = '\0';
+    send(sockfd, text, strlen(text), 0);
 }
 
 int my_select(int sockfd, struct sockaddr_in addr)
 {
     ssize_t line_size;
-    ssize_t len_size = 100;
     fd_set read_fd;
-    char *text = NULL;
+    fd_set write_fd;
     int retval = 0;
     int hight_sock = sockfd;
-    int nb_char_read;
     char buff[1024];
+
+    FD_ZERO(&read_fd);
+    FD_ZERO(&write_fd);
+
+    FD_SET(sockfd, &read_fd);
+    FD_SET(sockfd, &write_fd);
 
 
     while (1) {
-        write_serveur(sockfd);
-        getline(&text, &len_size, stdin);
-        nb_char_read = strlen(text);
-        text[nb_char_read - 1] = '\0';
-        send(sockfd, text, strlen(text), 0);
+        if (select(sockfd + 1, &read_fd, &write_fd, NULL, NULL) == -1) {
+            return EXIT_FAILURE;
+        }
+
+        if (FD_ISSET(sockfd, &read_fd)) {
+            receive_message_from_server(sockfd);
+        }
+
+        send_message_to_server(sockfd);
     }
 }
 
 int error_handle_client(int argc, char **argv)
 {
-    if (argc != 3)
+    if (argc != 3) {
         return -1;
+    }
+    return 0;
 }
 
 int main(int argc, char ** argv)
@@ -59,7 +78,6 @@ int main(int argc, char ** argv)
     char buffer[1024];
     struct sockaddr_in addr;
     int count = 0;
-
 
     if (error_handle_client(argc, argv) == -1)
         return 84;

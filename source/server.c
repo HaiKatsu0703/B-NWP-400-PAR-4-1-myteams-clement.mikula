@@ -43,11 +43,13 @@ serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd,
         exit(84);
     if (ret_accept > 0)
         for (int i = 0; i != fonc.nb_simultaneous_client; i++)
-            if (fonc.tab_sock[i] == 0) {
+        {
+            if (fonc.tab_sock[i] == 0) { //prevent other users than the first to 
                 fonc.tab_sock[i] = ret_accept;
                 dprintf(ret_accept, "Client %d successfully connected\n", i);
                 break;
             }
+        }
     return fonc;
 }
 
