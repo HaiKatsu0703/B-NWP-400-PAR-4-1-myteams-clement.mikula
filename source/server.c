@@ -42,11 +42,11 @@ serv_select_t my_accept(struct sockaddr_in addr, serv_select_t fonc, int sockfd,
     if (ret_accept < 0)
         exit(84);
     if (ret_accept > 0)
-        for (int i = 0; i != fonc.nb_simultaneous_client; i++)
-        {
+        for (int i = 0; i != fonc.nb_simultaneous_client; i++) {
             if (fonc.tab_sock[i] == 0) { //prevent other users than the first to 
                 fonc.tab_sock[i] = ret_accept;
-                dprintf(ret_accept, "Client %d successfully connected\n", i);
+                dprintf(ret_accept, "Client %d successfully connected ACCEPT\n", i);
+                printf("Client %d successfully connected ACCEPT\n", i);
                 break;
             }
         }
@@ -59,10 +59,16 @@ void set_client(serv_select_t *fonc, var_select_t *var)
 
     for (int i = 0; i != fonc->nb_simultaneous_client; i++) {
         curr_client = fonc->tab_sock[i];
-        if (curr_client > 0)
+        if (curr_client > 0) {
             FD_SET(curr_client, &fonc->read_fd);
-        if (curr_client > var->hight_sock)
+            // dprintf(curr_client, "Client %d successfully connected CLI 1\n", i);
+            // printf("Client %d successfully connected CLI 1\n", i);
+        }
+        if (curr_client > var->hight_sock) {
             var->hight_sock = curr_client;
+            // dprintf(curr_client, "Client %d successfully connected CLI 2\n", i);
+            // printf("Client %d successfully connected CLI 2\n", i);
+        }
     }
 }
 
