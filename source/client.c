@@ -19,25 +19,31 @@ void receive_message_from_server(int sockfd)
     char buff[1024];
     // ssize_t nb_char_read = recv(sockfd,buff,sizeof(buff),0);
 
-    read(sockfd, &buff, 100);
+    // read(sockfd, &buff, 100);
+    recv(sockfd,&buff,sizeof(buff),0);
     printf("%s\n",buff);
     // pr
     // printf("i just reiceved form the server: [%s]\n",buff);
 }
 
-void send_message_to_server(int sockfd)
+void send_message_to_server(int sockfd, char *text)
 {
     // char text[1024];
-    char *text = NULL;
-    ssize_t len_size = 20;
-    int nb_char_read;
 
-    getline(&text, &len_size, stdin);
-    recv(0,&text,len_size,0);
+    // recv(0,&text,len_size,0);
     // printf("YOU JUST SEND ME [%s]\n",text);
+    int nb_char_read;
     nb_char_read = strlen(text);
     text[nb_char_read - 1] = '\0';
     send(sockfd, text, strlen(text), 0);
+}
+
+void receive_input_from_user(char *buff)
+{
+    // char *text = NULL;
+    ssize_t len_size = 20;
+    getline(&buff, &len_size, stdin);
+    // return ;
 }
 
 int my_select(int sockfd, struct sockaddr_in addr)
@@ -48,6 +54,7 @@ int my_select(int sockfd, struct sockaddr_in addr)
     int retval = 0;
     int hight_sock = sockfd;
     char buff[1024];
+    // char *text;
 
     while (1) {
         FD_ZERO(&read_fd);
@@ -55,6 +62,7 @@ int my_select(int sockfd, struct sockaddr_in addr)
 
         FD_SET(sockfd, &read_fd);
         FD_SET(sockfd, &write_fd);
+        FD_SET(STDIN_FILENO,&read_fd);
 
         if (select(sockfd + 1, &read_fd, &write_fd, NULL, NULL) == -1) {
             return EXIT_FAILURE;
@@ -63,8 +71,11 @@ int my_select(int sockfd, struct sockaddr_in addr)
         if (FD_ISSET(sockfd, &read_fd)) {
             receive_message_from_server(sockfd);
         }
-        if (FD_ISSET(sockfd, &write_fd)) { //is it even useful ?
-            send_message_to_server(sockfd);
+        if (FD_ISSET(STDIN_FILENO,&read_fd)) {
+            receive_input_from_user(buff);
+            if (FD_ISSET(sockfd, &write_fd)) { //is it even useful ?
+                send_message_to_server(sockfd,buff);
+            }
         }
     }
 }
