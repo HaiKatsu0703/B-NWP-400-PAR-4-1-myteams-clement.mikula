@@ -32,6 +32,11 @@ typedef struct var_select_s{
     socklen_t len_sock;
 } var_select_t;
 
+typedef struct user_info_to_send_to_command_s{
+    int nb_args;
+    char **list_args;
+} user_info_to_send_to_command_t;
+
 int command(var_select_t *var, serv_select_t *fonc);
 int my_select(int sockfd, struct sockaddr_in addr);
 
