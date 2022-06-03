@@ -6,6 +6,7 @@
 */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "../../include/server.h"
 
 void help(serv_select_t *fonc)
@@ -18,13 +19,18 @@ void login(serv_select_t *fonc)
     char *msg = "Logged in\n";
 
     printf("command login\n");
-    dprintf(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
-    
+    //dprintf(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
+    write(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
+    //send(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg), 0);
 }
 
 void users(serv_select_t *fonc)
 {
+    char *msg = "User\n";
+
     printf("command users\n");
+    //dprintf(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
+    write(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
 }
 
 void logout(serv_select_t *fonc)
