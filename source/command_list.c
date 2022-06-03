@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 #include "../include/server.h"
 
 int help(serv_select_t *fonc)
