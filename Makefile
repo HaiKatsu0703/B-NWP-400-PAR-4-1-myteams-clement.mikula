@@ -3,6 +3,8 @@ SRC_CLIENT	=	source/client.c  \
 SRC_SERVER	=	source/server.c \
 				source/command_server.c	\
 				source/server_command/command_list.c	\
+				source/server_command/login.c	\
+				source/server_command/my_str_to_word_array.c \
 				source/server_connection.c	\
 
 OBJ_CLIENT	=	$(SRC_CLIENT:.c=.o)

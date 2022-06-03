@@ -40,20 +40,22 @@ typedef struct user_info_to_send_to_command_s{
 int command(var_select_t *var, serv_select_t *fonc);
 int my_select(int sockfd, struct sockaddr_in addr);
 
-void help(serv_select_t *fonc);
-void login(serv_select_t *fonc);
-void users(serv_select_t *fonc);
-void logout(serv_select_t *fonc);
-void user(serv_select_t *fonc);
-void sendd(serv_select_t *fonc);
-void message(serv_select_t *fonc);
-void subscribe(serv_select_t *fonc);
-void subscribed(serv_select_t *fonc);
-void unsubscribe(serv_select_t *fonc);
-void use(serv_select_t *fonc);
-void create(serv_select_t *fonc);
-void list(serv_select_t *fonc);
-void info(serv_select_t *fonc);
+void help(serv_select_t *fonc, char **user_inputs);
+void login(serv_select_t *fonc, char **user_inputs);
+void users(serv_select_t *fonc, char **user_inputs);
+void logout(serv_select_t *fonc, char **user_inputs);
+void user(serv_select_t *fonc, char **user_inputs);
+void sendd(serv_select_t *fonc, char **user_inputs);
+void message(serv_select_t *fonc, char **user_inputs);
+void subscribe(serv_select_t *fonc, char **user_inputs);
+void subscribed(serv_select_t *fonc, char **user_inputs);
+void unsubscribe(serv_select_t *fonc, char **user_inputs);
+void use(serv_select_t *fonc, char **user_inputs);
+void create(serv_select_t *fonc, char **user_inputs);
+void list(serv_select_t *fonc, char **user_inputs);
+void info(serv_select_t *fonc, char **user_inputs);
+
+char **str_split(char const *str, char const *delim);
 
 static const char *list_command[14] = {"/help", "/login", "/users",
                     "/logout", "/user", "/send", "/message",
