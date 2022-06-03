@@ -20,7 +20,7 @@ void receive_message_from_server(int sockfd)
     // ssize_t nb_char_read = recv(sockfd,buff,sizeof(buff),0);
 
     // read(sockfd, &buff, 100);
-    recv(sockfd,&buff,sizeof(buff),0);
+    recv(sockfd,&buff,sizeof(buff),0); //FLAG NON BLOQUANT OU RECV  
     printf("%s\n",buff);
     // pr
     // printf("i just reiceved form the server: [%s]\n",buff);
@@ -71,6 +71,8 @@ int my_select(int sockfd, struct sockaddr_in addr)
         if (FD_ISSET(sockfd, &read_fd)) {
             receive_message_from_server(sockfd);
         }
+        //POLL ?
+        //SIGNAL COTE CLIENT
         if (FD_ISSET(STDIN_FILENO,&read_fd)) {
             receive_input_from_user(buff);
             if (FD_ISSET(sockfd, &write_fd)) { //is it even useful ?
