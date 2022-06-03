@@ -17,13 +17,21 @@
 void receive_message_from_server(int sockfd)
 {
     char buff[1024];
-    // ssize_t nb_char_read = recv(sockfd,buff,sizeof(buff),0);
+    //char *str;
+    //int i = 0;
 
-    // read(sockfd, &buff, 100);
+    //read(sockfd, &buff, 100);
+    memset(buff, 0, 1024);
     recv(sockfd,&buff,sizeof(buff),0);
-    printf("%s\n",buff);
-    // pr
-    // printf("i just reiceved form the server: [%s]\n",buff);
+    //for (; buff[i] != '\0'; i++);
+//
+    //str = malloc(sizeof(char) * i);
+    //for (int j = 0; j != i ; j++)
+    //    str[j] = buff[j];
+    //memcpy(str, buff[0], 12);
+    //printf("%s\n", "yo");
+
+    write(0, buff, strlen(buff));
 }
 
 void send_message_to_server(int sockfd, char *text)
@@ -64,9 +72,8 @@ int my_select(int sockfd, struct sockaddr_in addr)
         FD_SET(sockfd, &write_fd);
         FD_SET(STDIN_FILENO,&read_fd);
 
-        if (select(sockfd + 1, &read_fd, &write_fd, NULL, NULL) == -1) {
+        if (select(sockfd + 1, &read_fd, &write_fd, NULL, NULL) == -1)
             return EXIT_FAILURE;
-        }
 
         if (FD_ISSET(sockfd, &read_fd)) {
             receive_message_from_server(sockfd);
