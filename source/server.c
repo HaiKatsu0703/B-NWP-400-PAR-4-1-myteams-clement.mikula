@@ -92,7 +92,7 @@ int my_select(int sockfd, struct sockaddr_in addr)
     fonc.nb_simultaneous_client = 30;
     fonc.tab_sock = malloc(sizeof(int) * fonc.nb_simultaneous_client);
     fonc.sock_pos = 0;
-    // fonc.nb_sock = 1;
+    fonc.users = malloc(sizeof(char *) * 30);
     var.hight_sock = sockfd;
     var.len_sock = sizeof(addr);
 

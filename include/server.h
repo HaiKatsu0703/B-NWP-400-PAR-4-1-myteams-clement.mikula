@@ -23,6 +23,7 @@ typedef struct serv_select_s{
     int *tab_sock;
     int sock_pos;
     int nb_simultaneous_client;
+    char **users;
 } serv_select_t;
 
 typedef struct var_select_s{

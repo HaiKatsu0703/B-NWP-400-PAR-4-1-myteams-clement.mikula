@@ -18,11 +18,25 @@ int help(serv_select_t *fonc)
 int login(serv_select_t *fonc)
 {
     char *msg = "Logged in\n";
+    char *alrd = "Can't connect alredy connected\n";
+    int count = 0;
+    char *tmp;
 
+    //if (fonc->users[fonc->sock_pos] != NULL) {
+    //     write(fonc->tab_sock[fonc->sock_pos], alrd, strlen(alrd));
+    //    return;
+    //}
+    //for (int i = 0; i != 30; ++i)
+    //    if ((strcmp(tmp, fonc->users[i])))
+    //        count++;
+    //if (count != 0) {
+    //    fonc->users[fonc->sock_pos] = tmp;
     printf("command login\n");
-    //dprintf(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
     write(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
-    //send(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg), 0);
+    //}
+    //else
+    //    write(fonc->tab_sock[fonc->sock_pos], alrd, strlen(alrd));
+
 }
 
 int users(serv_select_t *fonc)
@@ -30,13 +44,28 @@ int users(serv_select_t *fonc)
     char *msg = "User\n";
 
     printf("command users\n");
-    //dprintf(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
     write(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
 }
 
 int logout(serv_select_t *fonc)
 {
+    char *msg = "Logout\n";
+    char *no_user = "Can't logout no user logged in\n";
+    
+    //if (fonc->users[fonc->sock_pos] != NULL) {
+    //    write(fonc->tab_sock[fonc->sock_pos], no_user, strlen(no_user));
+    //    return;
+    //}
+    //for (int i = 0; i != 30; ++i)
+    //    if ((strcmp(tmp, fonc->users[i])))
+    //        count++;
+    //if (count != 0) {
+    //    fonc->users[fonc->sock_pos] = tmp;
     printf("command logout\n");
+    write(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
+    //}
+    //else
+    //    write(fonc->tab_sock[fonc->sock_pos], no_user, strlen(no_user));
 }
 
 int user(serv_select_t *fonc)
