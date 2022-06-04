@@ -10,10 +10,11 @@
 #include <unistd.h>
 #include <string.h>
 #include "../../include/server.h"
-
+#include "../../libs/myteams/logging_server.h"
 
 int check_if_user_exist(const char *username)
 {
+    // server_event_user_logged_in("test");
     FILE *file;
     if ((file = fopen(username, "r"))) {
         fclose(file);
