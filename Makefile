@@ -19,7 +19,7 @@ all:	compile
 
 compile: $(OBJ_CLIENT) $(OBJ_SERVER)
 		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) -Wall -Wextra -L ./libs/myteams -l myteams
-		gcc -o $(NAME_SERVER) $(OBJ_SERVER) -Wall -Wextra -L ./libs/myteams -l myteams
+		gcc -o $(NAME_SERVER) $(OBJ_SERVER) -Wall -Wextra -L ./libs/myteams -l myteams -l uuid
 
 clean:
 		rm -f $(OBJ_SERVER)
