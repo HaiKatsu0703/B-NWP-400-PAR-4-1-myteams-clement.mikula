@@ -2,7 +2,9 @@ SRC_CLIENT	=	source/client.c  \
 
 SRC_SERVER	=	source/server.c \
 				source/command_server.c	\
-				source/command_list.c	\
+				source/server_command/command_list.c	\
+				source/server_command/login.c	\
+				source/server_command/my_str_to_word_array.c \
 				source/server_connection.c	\
 
 OBJ_CLIENT	=	$(SRC_CLIENT:.c=.o)
@@ -16,8 +18,8 @@ NAME_CLIENT	=	myteams_cli
 all:	compile
 
 compile: $(OBJ_CLIENT) $(OBJ_SERVER)
-		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) -Wall -Wextra
-		gcc -o $(NAME_SERVER) $(OBJ_SERVER) -Wall -Wextra
+		gcc -o $(NAME_CLIENT) $(OBJ_CLIENT) -Wall -Wextra -L ./libs/myteams -l myteams
+		gcc -o $(NAME_SERVER) $(OBJ_SERVER) -Wall -Wextra -L ./libs/myteams -l myteams -l uuid
 
 clean:
 		rm -f $(OBJ_SERVER)

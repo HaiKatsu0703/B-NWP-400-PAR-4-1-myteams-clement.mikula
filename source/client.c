@@ -22,7 +22,7 @@ void receive_message_from_server(int sockfd)
 
     //read(sockfd, &buff, 100);
     memset(buff, 0, 1024);
-    recv(sockfd,&buff,sizeof(buff),0);
+    recv(sockfd,&buff,sizeof(buff),0); //FLAG NON BLOQUANT OU RECV
     //for (; buff[i] != '\0'; i++);
 //
     //str = malloc(sizeof(char) * i);
@@ -46,10 +46,12 @@ void send_message_to_server(int sockfd, char *text)
     send(sockfd, text, strlen(text), 0);
 }
 
+//!!! SEGFAULT IF USER INPUT IS SUPERIOR
+
 void receive_input_from_user(char *buff)
 {
     // char *text = NULL;
-    ssize_t len_size = 20;
+    ssize_t len_size = 150;
     getline(&buff, &len_size, stdin);
     // return ;
 }
@@ -78,6 +80,8 @@ int my_select(int sockfd, struct sockaddr_in addr)
         if (FD_ISSET(sockfd, &read_fd)) {
             receive_message_from_server(sockfd);
         }
+        //POLL ?
+        //SIGNAL COTE CLIENT
         if (FD_ISSET(STDIN_FILENO,&read_fd)) {
             receive_input_from_user(buff);
             if (FD_ISSET(sockfd, &write_fd)) { //is it even useful ?

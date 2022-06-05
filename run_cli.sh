@@ -1,1 +1,1 @@
-export LD_LIBRARY_PATH="$PWD/libs/myteams/" && clear && make && ./myteams_cli 0.0.0.0 $1
+export LD_LIBRARY_PATH="$PWD/libs/myteams/" && clear && make && ./myteams_cli 0.0.0.0 8888
