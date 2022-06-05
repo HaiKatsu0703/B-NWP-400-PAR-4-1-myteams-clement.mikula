@@ -47,12 +47,15 @@ void send_message_to_server(int sockfd, char *text)
 }
 
 //!!! SEGFAULT IF USER INPUT IS SUPERIOR
-
 void receive_input_from_user(char *buff)
 {
     // char *text = NULL;
     ssize_t len_size = 150;
-    getline(&buff, &len_size, stdin);
+    int len_message_read = getline(&buff, &len_size, stdin);
+    if (len_message_read > len_size) {
+        printf("message is too long !\n");
+        memset(buff,0,1024);
+    }
     // return ;
 }
 
@@ -63,7 +66,7 @@ int my_select(int sockfd, struct sockaddr_in addr)
     fd_set write_fd;
     int retval = 0;
     int hight_sock = sockfd;
-    char buff[1024];
+    char *buff = malloc(0);
     // char *text;
 
     while (1) {
@@ -76,7 +79,6 @@ int my_select(int sockfd, struct sockaddr_in addr)
 
         if (select(sockfd + 1, &read_fd, &write_fd, NULL, NULL) == -1)
             return EXIT_FAILURE;
-
         if (FD_ISSET(sockfd, &read_fd)) {
             receive_message_from_server(sockfd);
         }

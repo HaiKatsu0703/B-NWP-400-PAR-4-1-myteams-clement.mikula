@@ -20,15 +20,18 @@ int check_if_user_exist(const char *username)
     // server_event_user_logged_in("test");
     // char database_path[100] = "./database/users/";
     char *database_path = malloc(sizeof(char) * 100);
-    database_path = "./database/users/";
+    strcpy(database_path,"./database/users/");
+    printf("username %s\n",username);
+    printf("before strcat\n");
     strcat(database_path,username);
+    printf("after strcat\n");
     // printf("res result %s\n",database_path);
 
-    /*FILE *file;
-    if ((file = fopen(res, "r"))) {
+    FILE *file;
+    if ((file = fopen(database_path, "r"))) {
         fclose(file);
         return 1;
-    }*/
+    }
     return 0;
 }
 
@@ -66,21 +69,32 @@ char *generate_uuid()
 
     uuid_generate_time_safe(uuid);
     uuid_unparse_lower(uuid, uuid_str);
-    printf("generate uuid=%s\n", uuid_str);
+    // printf("generate uuid=%s\n", uuid_str);
     return uuid_str;
 }
 
 void create_new_user(char *username)
 {
+    char *uuid = NULL;
     char *database_path = malloc(sizeof(char) * 100);
-    char *res = strcat(database_path,username);
+
+    strcpy(database_path,"./database/users/");
+    strcat(database_path,username);
 
     FILE *file;
-    if ((file = fopen(res, "rw"))) {
-        printf("%s\n",generate_uuid());
-        // fprintf("%s",);
-        fclose(file);
+    file = fopen(database_path, "w");
+    printf("username wanted for creation %s\n",database_path);
+    if (file == NULL) {
+        printf("ERROR: can't open file\n");
+        return;
     }
+    uuid = generate_uuid();
+    printf("%s\n",uuid);
+    fputs(uuid,file);
+    // fptuc(,file);
+    //write(file,uuid,len(uuid)); //dynanim len uuid
+    // fprintf("%s",);
+    fclose(file);
 }
 
 void login(serv_select_t *fonc, char **user_inputs)
@@ -94,19 +108,14 @@ void login(serv_select_t *fonc, char **user_inputs)
         return;
     }
 
-    // printf("result of the user exist function ?%d\n",check_if_user_exist(user_inputs[1]));
-    // if (check_if_user_exist(user_inputs[1]) == -1) {
-        // printf(" ");
-    // }
-        /*create_new_user(user_inputs[1]);
-        login_user(user_inputs);
+    if (check_if_user_exist(user_inputs[1]) == 0) {
+        create_new_user(user_inputs[1]);
+        // login_user(user_inputs);
         send_success_response_to_user(fonc);
+        // logging success lib server
     } else {
-        login_user(user_inputs);
+        // login_user(user_inputs);
         send_success_response_to_user(fonc);
-    }*/
-
-
-    // write(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg));
-    // send(fonc->tab_sock[fonc->sock_pos], msg, strlen(msg), 0);
+        // logging success lib server
+    }
 }
