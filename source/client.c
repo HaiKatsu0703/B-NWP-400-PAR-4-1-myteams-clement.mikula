@@ -13,6 +13,31 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include "../include/server.h"
+#include "../include/client.h"
+
+void login_cli(char *buff)
+{
+    printf("lol\n");
+    // client_event_logged_in(, const char *user_name);
+}
+
+void help_cli(char *buff)
+{
+    printf("HELP\n");
+}
+
+int call_lib_fonc(char *buff)
+{
+    void (*function[2])(char *) = {help_cli, login_cli};
+    char **parsed_buff = str_split(buff, " ");
+
+    for (int i = 0; list_command_cli[i] != NULL; i += 1) {
+        if (strcmp(list_command_cli [i], parsed_buff[0]) == 0) {
+            (*function[i])(buff);
+            return 0;
+        }
+    }
+}
 
 void receive_message_from_server(int sockfd)
 {
@@ -30,7 +55,7 @@ void receive_message_from_server(int sockfd)
     //    str[j] = buff[j];
     //memcpy(str, buff[0], 12);
     //printf("%s\n", "yo");
-
+    call_lib_fonc(buff);
     write(0, buff, strlen(buff));
 }
 
