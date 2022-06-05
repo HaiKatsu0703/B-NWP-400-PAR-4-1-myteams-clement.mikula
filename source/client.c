@@ -14,26 +14,26 @@
 #include <stdlib.h>
 #include "../include/server.h"
 #include "../include/client.h"
+#include "../libs/myteams/logging_client.h"
 
-void login_cli(char *buff)
+void login_cli(char **buff)
 {
-    printf("lol\n");
-    // client_event_logged_in(, const char *user_name);
+    client_event_logged_in(buff[2], buff[3]);
 }
 
-void help_cli(char *buff)
+void help_cli(char **buff)
 {
     printf("HELP\n");
 }
 
 int call_lib_fonc(char *buff)
 {
-    void (*function[2])(char *) = {help_cli, login_cli};
+    void (*function[2])(char **) = {help_cli, login_cli};
     char **parsed_buff = str_split(buff, " ");
 
     for (int i = 0; list_command_cli[i] != NULL; i += 1) {
         if (strcmp(list_command_cli [i], parsed_buff[0]) == 0) {
-            (*function[i])(buff);
+            (*function[i])(parsed_buff);
             return 0;
         }
     }

@@ -21,10 +21,7 @@ int check_if_user_exist(const char *username)
     // char database_path[100] = "./database/users/";
     char *database_path = malloc(sizeof(char) * 100);
     strcpy(database_path,"./database/users/");
-    printf("username %s\n",username);
-    printf("before strcat\n");
     strcat(database_path,username);
-    printf("after strcat\n");
     // printf("res result %s\n",database_path);
 
     FILE *file;
@@ -55,9 +52,15 @@ void send_failure_response_to_user(serv_select_t *fonc)
     }
 }
 
-void send_success_response_to_user(serv_select_t *fonc)
+void send_success_response_to_user(serv_select_t *fonc, char *user)
 {
-    if (send(fonc->tab_sock[fonc->sock_pos],"LOGIN OK\n",10,0) == -1) {
+    // char *login_message = "LOGIN OK";
+    char *message = malloc(10 + strlen(user) + 1);
+    strcpy(message, "LOGIN OK ");
+    strcat(message, user);
+    strcat(message, "\n");
+
+    if (send(fonc->tab_sock[fonc->sock_pos], message, 100, 0) == -1) {
         printf("error: can't send response to login request\n");
     }
 }
@@ -73,10 +76,11 @@ char *generate_uuid()
     return uuid_str;
 }
 
-void create_new_user(char *username)
+char *create_new_user(char *username)
 {
     char *uuid = NULL;
     char *database_path = malloc(sizeof(char) * 100);
+    char *info_user = malloc(sizeof(char) * 100);
 
     strcpy(database_path,"./database/users/");
     strcat(database_path,username);
@@ -86,20 +90,24 @@ void create_new_user(char *username)
     printf("username wanted for creation %s\n",database_path);
     if (file == NULL) {
         printf("ERROR: can't open file\n");
-        return;
+        return NULL;
     }
     uuid = generate_uuid();
     printf("%s\n",uuid);
+    strcat(info_user, uuid);
+    strcat(info_user, " ");
+    strcat(info_user, username);
+    // printf("info_user = %s\n", info_user);
     fputs(uuid,file);
-    // fptuc(,file);
-    //write(file,uuid,len(uuid)); //dynanim len uuid
-    // fprintf("%s",);
+
     fclose(file);
+    return info_user;
 }
 
 void login(serv_select_t *fonc, char **user_inputs)
 {
     char *msg = "Logged in\n";
+    char *user = malloc(100);
 
     printf("command login\n");
 
@@ -109,13 +117,13 @@ void login(serv_select_t *fonc, char **user_inputs)
     }
 
     if (check_if_user_exist(user_inputs[1]) == 0) {
-        create_new_user(user_inputs[1]);
+        user = create_new_user(user_inputs[1]);
         // login_user(user_inputs);
-        send_success_response_to_user(fonc);
+        send_success_response_to_user(fonc, user);
         // logging success lib server
     } else {
         // login_user(user_inputs);
-        send_success_response_to_user(fonc);
+        send_success_response_to_user(fonc, user);
         // logging success lib server
     }
 }

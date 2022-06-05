@@ -10,7 +10,7 @@
 
 void login_cli(char *buff)
 {
-    printf("lol\n");
+    printf("%s\n", buff);
     // client_event_logged_in(, const char *user_name);
 }
 
