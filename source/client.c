@@ -46,10 +46,12 @@ void send_message_to_server(int sockfd, char *text)
     send(sockfd, text, strlen(text), 0);
 }
 
+//!!! SEGFAULT IF USER INPUT IS SUPERIOR
+
 void receive_input_from_user(char *buff)
 {
     // char *text = NULL;
-    ssize_t len_size = 20;
+    ssize_t len_size = 150;
     getline(&buff, &len_size, stdin);
     // return ;
 }
